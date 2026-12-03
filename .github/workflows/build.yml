@@ -15,189 +15,22 @@ jobs:
       run: |
         mkdir -p app/src/main/java/com/ollie/grodesync app/src/main/res/layout
         
-        cat << 'EOF' > settings.gradle
-        pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
-        dependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS); repositories { google(); mavenCentral() } }
-        rootProject.name = "GRO Desync Pro"
-        include ':app'
-        EOF
+        echo "cGx1Z2luTWFuYWdlbWVudCB7IHJlcG9zaXRvcmllcyB7IGdvb2dsZSgpOyBtYXZlbkNlbnRyYWwoKTsgZ3JhZGxlUGx1Z2luUG9ydGFsKCkgfSB9CmRlcGVuZGVuY3lSZXNvbHV0aW9uTWFuYWdlbWVudCB7IHJlcG9zaXRvcmllc01vZGUuc2V0KFJlcG9zaXRvcmllc01vZGUuRkFJTF9PTl9QUk9KRUNUX1JFUE9TKTsgcmVwb3NpdG9yaWVzIHsgZ29vZ2xlKCk7IG1hdmVuQ2VudHJhbCgpIH0gfQpyb290UHJvamVjdC5uYW1lID0gIkdSTyBEZXN5bmMgUHJvIgppbmNsdWRlICc6YXBwJwo=" | base64 -d > settings.gradle
         
-        cat << 'EOF' > build.gradle
-        plugins {
-            id 'com.android.application' version '8.1.0' apply false
-            id 'org.jetbrains.kotlin.android' version '1.9.0' apply false
-        }
-        EOF
+        echo "cGx1Z2lucyB7CiAgICBpZCAnY29tLmFuZHJvaWQuYXBwbGljYXRpb24nIHZlcnNpb24gJzguMS4wJyBhcHBseSBmYWxzZQogICAgaWQgJ29yZy5qZXRicmFpbnMua290bGluLmFuZHJvaWQnIHZlcnNpb24gJzEuOS4wJyBhcHBseSBmYWxzZQp9Cg==" | base64 -d > build.gradle
         
-        cat << 'EOF' > app/build.gradle
-        plugins { id 'com.android.application'; id 'org.jetbrains.kotlin.android' }
-        android {
-            namespace 'com.ollie.grodesync'
-            compileSdk 33
-            defaultConfig { applicationId "com.ollie.grodesync"; minSdk 29; targetSdk 33; versionCode 1; versionName "1.0" }
-            compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
-            kotlinOptions { jvmTarget = '1.8' }
-        }
-        dependencies { implementation 'androidx.appcompat:appcompat:1.6.1' }
-        EOF
+        echo "cGx1Z2lucyB7IGlkICdjb20uYW5kcm9pZC5hcHBsaWNhdGlvbic7IGlkICdvcmcuamV0YnJhaW5zLmtvdGxpbi5hbmRyb2lkJyB9CmFuZHJvaWQgewogICAgbmFtZXNwYWNlICdjb20ub2xsaWUuZ3JvZGVzeW5jJwogICAgY29tcGlsZVNkayAzMwogICAgZGVmYXVsdENvbmZpZyB7IGFwcGxpY2F0aW9uSWQgImNvbS5vbGxpZS5ncm9kZXN5bmMiOyBtaW5TZGsgMjk7IHRhcmdldFNkayAzMzsgdmVyc2lvbkNvZGUgMTsgdmVyc2lvbk5hbWUgIjEuMCIgfQogICAgY29tcGlsZU9wdGlvbnMgeyBzb3VyY2VDb21wYXRpYmlsaXR5IEphdmFWZXJzaW9uLlZFUlNJT05fMV84OyB0YXJnZXRDb21wYXRpYmlsaXR5IEphdmFWZXJzaW9uLlZFUlNJT05fMV84IH0KICAgIGtvdGxpbl9vcHRpb25zIHsgamZtVGFyZ2V0ID0gJzEuOCcgfQp9CmRlcGVuZGVuY2llcyB7IGltcGxlbWVudGF0aW9uICdhbmRyb2lkeC5hcHBjb21wYXQ6YXBwY29tcGF0OjEuNi4xJyB9Cg==" | base64 -d > app/build.gradle
         
-        cat << 'EOF' > app/src/main/AndroidManifest.xml
-        <?xml version="1.0" encoding="utf-8"?>
-        <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-            <uses-permission android:name="android.permission.INTERNET" />
-            <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-            <application android:label="GRO Desync Pro" android:theme="@android:style/Theme.Material.NoActionBar">
-                <activity android:name=".MainActivity" android:exported="true">
-                    <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
-                </activity>
-                <service android:name=".LagService" android:permission="android.permission.BIND_VPN_SERVICE" android:exported="false">
-                    <intent-filter><action android:name="android.net.VpnService" /></intent-filter>
-                </service>
-            </application>
-        </manifest>
-        EOF
+        echo "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPG1hbmlmZXN0IHhtbG5zOmFuZHJvaWQ9Imh0dHA6Ly9zY2hlbWFzLmFuZHJvaWQuY29tL2Fway9yZXMvYW5kcm9pZCI+CiAgICA8dXNlcy1wZXJtaXNzaW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5wZXJtaXNzaW9uLklOVEVSTkVUIiAvPgogICAgPHVzZXMtcGVybWlzc2lvbiBhbmRyb2lkOm5hbWU9ImFuZHJvaWQucGVybWlzc2lvbi5GT1JFR1JPVU5EX1NFUlZJQ0UiIC8+CiAgICA8YXBwbGljYXRpb24gYW5kcm9pZDpsYWJlbD0iR1JPIDogRGVzeW5jIFBybyIgYW5kcm9pZDp0aGVtZT0iQGFuZHJvaWQ6c3R5bGUvVGhlbWUuTWF0ZXJpYWwuTm9BY3Rpb25CYXJFYXIiPgogICAgICAgIDxhY3Rpdml0eSBhbmRyb2lkOm5hbWU9Ii5NYWluQWN0aXZpdHkiIGFuZHJvaWQ6ZXhwb3J0ZWQ9InRydWUiPgogICAgICAgICAgICA8aW50ZW50LWZpbHRlcj48YWN0aW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5pbnRlbnQuYWN0aW9uLk1BSU4iIC8+PGNhdGVnb3J5IGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5pbnRlbnQuY2F0ZWdvcnkuTEFVTkNIRVIiIC8+PC9pbnRlbnQtZmlsdGVyPgogICAgICAgIDwvYWN0aXZpdHk+CiAgICAgICAgPHNlcnZpY2UgYW5kcm9pZDpuYW1lPSIuTGFnU2VydmljZSIgYW5kcm9pZDpzZXJ2aWNlPSJhbmRyb2lkLnBlcm1pc3Npb24uQklORF9WUE5fU0VSVklDRSIgYW5kcm9pZDpleHBvcnRlZD0iZmFsc2UiPgogICAgICAgICAgICA8aW50ZW50LWZpbHRlcj48YWN0aW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5uZXQuVnBuU2VydmljZSIgLz48L2ludGVudC1maWx0ZXI+CiAgICAgICAgPC9zZXJ2aWNlPgogICAgPC9hcHBsaWNhdGlvbj4KPC9tYW5pZmVzdD4=" | base64 -d > app/src/main/AndroidManifest.xml
         
-        cat << 'EOF' > app/src/main/res/layout/activity_main.xml
-        <?xml version="1.0" encoding="utf-8"?>
-        <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-            android:layout_width="match_parent" android:layout_height="match_parent"
-            android:orientation="vertical" android:gravity="center" android:padding="32dp" android:background="#121212">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="GRO DESYNC PRO" android:textColor="#00FF00" android:textSize="32sp" android:textStyle="bold" android:layout_marginBottom="32dp"/>
-            <TextView android:id="@+id/tvDelay" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Delay: 500ms" android:textColor="#FFFFFF" android:textSize="24sp" android:layout_marginBottom="16dp"/>
-            <SeekBar android:id="@+id/seekBar" android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:max="1500" android:progress="500" android:layout_marginBottom="48dp"/>
-            <Button android:id="@+id/btnToggle" android:layout_width="match_parent" android:layout_height="80dp"
-                android:text="START LAG" android:textSize="24sp" android:backgroundTint="#FF0000" android:textColor="#FFFFFF"/>
-        </LinearLayout>
-        EOF
+        echo "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPGxpbmVhcmxheW91dCB4bWxuczphbmRyb2lkPSJodHRwOi8vc2NoZW1hcy5hbmRyb2lkLmNvbS9hcGsvcmVzL2FuZHJvaWQiCiAgICBhbmRyb2lkOmxheW91dF93aWR0aD0ibWF0Y2hfcGFyZW50IiBhbmRyb2lkOmxheW91dF9oZWlnaHQ9Im1hdGNoX3BhcmVudCIKICAgIGFuZHJvaWQ6b3JpZW50YXRpb249InZlcnRpY2FsIiBhbmRyb2lkOmdyYXZpdHk9ImNlbnRlciIgYW5kcm9pZDpwYWRkaW5nPSIzMmRwIiBhbmRyb2lkOmJhY2tncm91bmQ9IiMxMjEyMTIiPgogICAgPFRleHRWaWV3IGFuZHJvaWQ6bGF5b3V0X3dpZHRoPSJ3cmFwX2NvbnRlbnQiIGFuZHJvaWQ6bGF5b3V0X2hlaWdodD0id3JhcF9jb250ZW50IgogICAgICAgIGFuZHJvaWQ6dGV4dD0iR1JPREVTWU5DIFBSTyIgYW5kcm9pZDp0ZXh0Q29sb3I9IiMwMEZGMDAiIGFuZHJvaWQ6dGV4dFNpemU9IjMyc3AiIGFuZHJvaWQ6dGV4dFN0eWxlPSJib2xkIiBhbmRyb2lkOmxheW91dF9tYXJnaW5Cb3R0b209IjMyZHAiLz4KICAgIDxUZXh0VmlldyBhbmRyb2lkOmlkPSJA K3R2RGVsYXkiIGFuZHJvaWQ6bGF5b3V0X3dpZHRoPSJ3cmFwX2NvbnRlbnQiIGFuZHJvaWQ6bGF5b3V0X2hlaWdodD0id3JhcF9jb250ZW50IgogICAgICAgIGFuZHJvaWQ6dGV4dD0iRGVsYXk6IDUwMG1zIiBhbmRyb2lkOnRleHRDb2xvcj0iI0ZGRkZGRiIgYW5kcm9pZDp0ZXh0U2l6ZT0iMjRzcCIgYW5kcm9pZDpsYXlvdXRfbWFyZ2luQm90dG9tPSIxNmRwIi8+CiAgICA8U2Vla0JhciBhbmRyb2lkOmlkPSJA K3NlZWtCYXIiIGFuZHJvaWQ6bGF5b3V0X3dpZHRoPSJtYXRjaF9wYXJlbnQiIGFuZHJvaWQ6bGF5b3V0X2hlaWdodD0id3JhcF9jb250ZW50IgogICAgICAgIGFuZHJvaWQ6bWF4PSIxNTAwIiBhbmRyb2lkOnByb2dyZXNzPSI1MDAiIGFuZHJvaWQ6bGF5b3V0X21hcmdpbkJvdHRvbT0iNDhkcCIvPgogICAgPEJ1dHRvbiBhbmRyb2lkOmlkPSJA K2J0blRvZ2dsZSIgYW5kcm9pZDpsYXlvdXRfd2lkdGg9Im1hdGNoX3BhcmVudCIgYW5kcm9pZDpsYXlvdXRfaGVpZ2h0PSI4MGRwIgogICAgICAgIGFuZHJvaWQ6dGV4dD0iU1RBUlQgTEFHIiBhbmRyb2lkOnRleHRTaXplPSIyNHNwIiBhbmRyb2lkOmJhY2tncm91bmRUaW50PSIjRkYwMDAwIiBhbmRyb2lkOnRleHRDb2xvcj0iI0ZGRkZGRiIvPgo8L2xpbmVhcmxheW91dD4=" | base64 -d > app/src/main/res/layout/activity_main.xml
         
-        cat << 'EOF' > app/src/main/java/com/ollie/grodesync/MainActivity.kt
-        package com.ollie.grodesync
-        import android.content.Intent
-        import android.net.VpnService
-        import android.os.Bundle
-        import android.widget.Button
-        import android.widget.SeekBar
-        import android.widget.TextView
-        import androidx.appcompat.app.AppCompatActivity
-        import android.content.res.ColorStateList
+        echo "cGFja2FnZSBjb20ub2xsaWUuZ3JvZGVzeW5jCmltcG9ydCBhbmRyb2lkLmNvbnRlbnQuSW50ZW50CmltcG9ydCBhbmRyb2lkLm5ldC5WcG5TZXJ2aWNlCmltcG9ydCBhbmRyb2lkLm9zLkJ1bmRsZQppbXBvcnQgYW5kcm9pZC53aWRnZXQuQnV0dG9uCmltcG9ydCBhbmRyb2lkLndpZGdldC5TZWVrQmFyCmltcG9ydCBhbmRyb2lkLndpZGdldC5UZXh0VmlldwppbXBvcnQgYW5kcm9pZHguYXBwY29tcGF0LmFwcC5BcHBDb21wYXRBY3Rpdml0eQppbXBvcnQgYW5kcm9pZC5jb250ZW50LnJlcy5Db2xvclN0YXRlTGlzdAoKY2xhc3MgTWFpbkFjdGl2aXR5IDogQXBwQ29tcGF0QWN0aXZpdHkoKSB7CiAgICBwcml2YXRlIHZhbCBWUE5fUkVRVUVTVF9DT0RFID0gMQogICAgcHJpdmF0ZSB2YXIgZGVsYXlNcyA9IDUwMAogICAgb3ZlcnJpZGUgZnVuIG9uQ3JlYXRlKHNhdmVkSW5zdGFuY2VTdGF0ZTogQnVuZGxlPykgewogICAgICAgIHN1cGVyLm9uQ3JlYXRlKHNhdmVkSW5zdGFuY2VTdGF0ZSkKICAgICAgICBzZXRDb250ZW50VmlldyhSLmxheW91dC5hY3Rpdml0eV9tYWluKQogICAgICAgIHZhbCBidG5Ub2dnbGUgPSBmaW5kVmlld0J5SWQ8QnV0dG9uPihSLmlkLmJ0blRvZ2dsZSkKICAgICAgICB2YWwgc2Vla0JhciA9IGZpbmRWaWV3QnlJZDxTZWVrQmFyPihSLmlkLnNlZWtCYXIpCiAgICAgICAgdmFsIHR2RGVsYXkgPSBmaW5kVmlld0J5SWQ8VGV4dFZpZXc+KFIsaWQudHZEZWxheSkKICAgICAgICBzZWVrQmFyLnNldE9uU2Vla0JhckNoYW5nZUxpc3RlbmVyKG9iamVjdCA6IFNlZWtCYXIuT25TZWVrQmFyQ2hhbmdlTGlzdGVuZXIgewogICAgICAgICAgICBvdmVycmlkZSBmdW4gb25Qcm9ncmVzc0NoYW5nZWQoc2I6IFNlZWtCYXI/LCBwcm9ncmVzczogSW50LCBmcm9tVXNlcjogQm9vbGVhbikgewogICAgICAgICAgICAgICAgZGVsYXlNcyA9IHByb2dyZXNzCiAgICAgICAgICAgICAgICB0dkRlbGF5LnRleHQgPSAiRGVsYXk6ICR7ZGVsYXlNc31tcyIKICAgICAgICAgICAgfQogICAgICAgICAgICBvdmVycmlkZSBmdW4gb25TdGFydFRyYWNraW5nVG91Y2goc2I6IFNlZWtCYXI/KSB7fQogICAgICAgICAgICBvdmVycmlkZSBmdW4gb25TdG9wVHJhY2tpbmdUb3VjaChzYjogU2Vla0Jhcj8pIHt9CiAgICAgICAgfSkKICAgICAgICBidG5Ub2dnbGUuc2V0T25DbGlja0xpc3RlbmVyIHsKICAgICAgICAgICAgaWYgKGJ0blRvZ2dsZS50ZXh0ID09ICJTVEFSVCBMQUciKSB7CiAgICAgICAgICAgICAgICB2YWwgaW50ZW50ID0gVnBuU2VydmljZS5wcmVwYXJlKHRoaXMpCiAgICAgICAgICAgICAgICBpZiAoaW50ZW50ICE9IG51bGwpIHN0YXJ0QWN0aXZpdHlGb3JSZXN1bHQoaW50ZW50LCBWUE5fUkVRVUVTVF9DT0RFKQogICAgICAgICAgICAgICAgZWxzZSB7IHN0YXJ0VnBuKCk7IGJ0blRvZ2dsZS50ZXh0ID0gIlNUT1AgTEFHIjsgYnRuVG9nZ2xlLmJhY2tncm91bmRUaW50TGlzdCA9IENvbG9yU3RhdGVMaXN0LnZhbHVlT2YoMHhGRjAwRkYwMC50b0ludCgpKSB9CiAgICAgICAgICAgIH0gZWxzZSB7CiAgICAgICAgICAgICAgICBzdG9wVnBuKCk7IGJ0blRvZ2dsZS50ZXh0ID0gIlNUQVJUIExBRyI7IGJ0blRvZ2dsZS5iYWNrZ3JvdW5kVGludExpc3QgPSBDb2xvclN0YXRlTGlzdC52YWx1ZU9mKDB4RkZGRjAwMDAudG9JbnQoKSkKICAgICAgICAgICAgfQogICAgICAgIH0KICAgIH0KICAgIG92ZXJyaWRlIGZ1biBvbkFjdGl2aXR5UmVzdWx0KHJlcXVlc3RDb2RlOiBJbnQsIHJlc3VsdENvZGU6IEludCwgZGF0YTogSW50ZW50PykgewogICAgICAgIGlmIChyZXF1ZXN0Q29kZSA9PSBWUE5fUkVRVUVTVF9DT0RFICYmIHJlc3VsdENvZGUgPT0gUkVTVUxUX09LKSB7CiAgICAgICAgICAgIHN0YXJ0VnBuKCk7IGZpbmRWaWV3QnlJZDxCdXR0b24+KFIsaWQuYnRuVG9nZ2xlKS50ZXh0ID0gIlNUT1AgTEFHIgogICAgICAgICAgICBmaW5kVmlld0J5SWQ8QnV0dG9uPihSLmlkLmJ0blRvZ2dsZSkuYmFja2dyb3VuZFRpbnRMaXN0ID0gQ29sb3JTdGF0ZUxpc3QudmFsdWVPZigweEZGMDBGRjAwLnRvSW50KCkpCiAgICAgICAgfQogICAgfQogICAgcHJpdmF0ZSBmdW4gc3RhcnRWcG4oKSB7CiAgICAgICAgdmFsIGludGVudCA9IEludGVudCh0aGlzLCBMYWdTZXJ2aWNlOjpjbGFzcy5qYXZhKQogICAgICAgIGludGVudC5wdXRFeHRyYSgiZGVsYXlfbXMiLCBkZWxheU1zKQogICAgICAgIHN0YXJ0U2VydmljZShpbnRlbnQpCiAgICB9CiAgICBwcml2YXRlIGZ1biBzdG9wVnBuKCkgeyBzdG9wU2VydmljZShJbnRlbnQodGhpcywgTGFnU2VydmljZTo6Y2xhc3MuamF2YSkpIH0KfQo=" | base64 -d > app/src/main/java/com/ollie/grodesync/MainActivity.kt
         
-        class MainActivity : AppCompatActivity() {
-            private val VPN_REQUEST_CODE = 1
-            private var delayMs = 500
-            override fun onCreate(savedInstanceState: Bundle?) {
-                super.onCreate(savedInstanceState)
-                setContentView(R.layout.activity_main)
-                val btnToggle = findViewById<Button>(R.id.btnToggle)
-                val seekBar = findViewById<SeekBar>(R.id.seekBar)
-                val tvDelay = findViewById<TextView>(R.id.tvDelay)
-                seekBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-                    override fun onProgressChanged(sb: SeekBar?, progress: Int, fromUser: Boolean) {
-                        delayMs = progress
-                        tvDelay.text = "Delay: ${delayMs}ms"
-                    }
-                    override fun onStartTrackingTouch(sb: SeekBar?) {}
-                    override fun onStopTrackingTouch(sb: SeekBar?) {}
-                })
-                btnToggle.setOnClickListener {
-                    if (btnToggle.text == "START LAG") {
-                        val intent = VpnService.prepare(this)
-                        if (intent != null) startActivityForResult(intent, VPN_REQUEST_CODE)
-                        else { startVpn(); btnToggle.text = "STOP LAG"; btnToggle.backgroundTintList = ColorStateList.valueOf(0xFF00FF00.toInt()) }
-                    } else {
-                        stopVpn(); btnToggle.text = "START LAG"; btnToggle.backgroundTintList = ColorStateList.valueOf(0xFFFF0000.toInt())
-                    }
-                }
-            }
-            override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-                if (requestCode == VPN_REQUEST_CODE && resultCode == RESULT_OK) {
-                    startVpn(); findViewById<Button>(R.id.btnToggle).text = "STOP LAG"
-                    findViewById<Button>(R.id.btnToggle).backgroundTintList = ColorStateList.valueOf(0xFF00FF00.toInt())
-                }
-            }
-            private fun startVpn() {
-                val intent = Intent(this, LagService::class.java)
-                intent.putExtra("delay_ms", delayMs)
-                startService(intent)
-            }
-            private fun stopVpn() { stopService(Intent(this, LagService::class.java)) }
-        }
-        EOF
+        echo "cGFja2FnZSBjb20ub2xsaWUuZ3JvZGVzeW5jCmltcG9ydCBhbmRyb2lkLmNvbnRlbnQuSW50ZW50CmltcG9ydCBhbmRyb2lkLm5ldC5WcG5TZXJ2aWNlCmltcG9ydCBhbmRyb2lkLm9zLlBhcmNlbEZpbGVEZXNjcmlwdG9yCmltcG9ydCBqYXZhLmlvLkZpbGVJbnB1dFN0cmVhbQppbXBvcnQgamF2YS5uZXQuRGF0YWdyYW1QYWNrZXQKaW1wb3J0IGphdmEubmV0LkRhdGFncmFtU29ja2V0CmltcG9ydCBqYXZhLm5ldC5JbmV0QWRkcmVzcwppbXBvcnQgamF2YS51dGlsLmNvbmN1cnJlbnQuTGlua2VkQmxvY2tpbmdRdWV1ZQoKY2xhc3MgTGFnU2VydmljZSA6IFZwbihTZXJ2aWNlKCkgewogICAgcHJpdmF0ZSB2YXIgdnBuSW50ZXJmYWNlOiBQYXJjZWxGaWxlRGVzY3JpcHRvcj8gPSBudWxsCiAgICBwcml2YXRlIHZhciBpc1J1bm5pbmcgPSBmYWxzZQogICAgcHJpdmF0ZSB2YXIgZGVsYXlNcyA9IDUwMAogICAgcHJpdmF0ZSB2YWwgZGVsYXlRdWV1ZSA9IExpbmtlZEJsb2NraW5nUXVldWU8RGVsYXllZFBhY2tldD4oKQogICAgZGF0YSBjbGFzcyBEZWxheWVkUGFja2V0KHZhbCBkYXRhOiBCeXRlQXJyYXksIHZhbCBkZXN0SXA6IFN0cmluZywgdmFsIGRlc3RQb3J0OiBJbnQsIHZhbCByZWxlYXNlVGltZTogTG9uZykKICAgIHByaXZhdGUgdmFsIHZwblRocmVhZCA9IFRocmVhZCB7CiAgICAgICAgdHJ5IHsKICAgICAgICAgICAgdmFsIGlucHV0ID0gRmlsZUlucHV0U3RyZWFtKHZwbkludGVyZmFjZSEhLmZpbGVEZXNjcmlwdG9yKQogICAgICAgICAgICB2YWwgcGFja2V0ID0gQnl0ZUFycmF5KDMyNzY3KQogICAgICAgICAgICBUaHJlYWQgewogICAgICAgICAgICAgICAgd2hpbGUgKGlzUnVubmluZykgewogICAgICAgICAgICAgICAgICAgIHZhbCBkcCA9IGRlbGF5UXVldWUudGFrZSgpCiAgICAgICAgICAgICAgICAgICAgdmFsIHdhaXRUaW1lID0gZHAucmVsZWFzZVRpbWUgLSBTeXN0ZW0uY3VycmVudFRpbWVNaWxsaXMoKQogICAgICAgICAgICAgICAgICAgIGlmICh3YWl0VGltZSA+IDApIFRocmVhZC5zbGVlcCh3YWl0VGltZSkKICAgICAgICAgICAgICAgICAgICB0cnkgewogICAgICAgICAgICAgICAgICAgICAgICB2YWwgc29ja2V0ID0gRGF0YWdyYW1Tb2NrZXQoKQogICAgICAgICAgICAgICAgICAgICAgICB2YWwgcGFja2V0ID0gRGF0YWdyYW1QYWNrZXQoZHAuZGF0YSwgZHAuZGF0YS5zaXplLCBJbmV0QWRkcmVzcy5nZXRCeU5hbWUoZHAuZGVzdElwKSwgZHAuZGVzdFBvcnQpCiAgICAgICAgICAgICAgICAgICAgICAgIHNvY2tldC5zZW5kKHBhY2tldCk7IHNvY2tldC5jbG9zZSgpCiAgICAgICAgICAgICAgICAgICAgfSBjYXRjaCAoZTogRXhjZXB0aW9uKSB7fQogICAgICAgICAgICAgICAgfQogICAgICAgICAgICB9LnN0YXJ0KCkKICAgICAgICAgICAgd2hpbGUgKGlzUnVubmluZykgewogICAgICAgICAgICAgICAgdmFsIGxlbmd0aCA9IGlucHV0LnJlYWQocGFja2V0KQogICAgICAgICAgICAgICAgaWYgKGxlbmd0aCA+IDApIHsKICAgICAgICAgICAgICAgICAgICB2YWwgaXBIZWFkZXJMZW5ndGggPSAocGFja2V0WzBdLnRvSW50KCkgYW5kIDB4MEYpICogNAogICAgICAgICAgICAgICAgICAgIHZhbCBwcm90b2NvbCA9IHBhY2tldFs5XS50b0ludCgpCiAgICAgICAgICAgICAgICAgICAgaWYgKHByb3RvY29sID09IDE3KSB7CiAgICAgICAgICAgICAgICAgICAgICAgIHZhbCBkZXN0SXAgPSAiJHtwYWNrZXRbMTZdLnRvSW50KCkgYW5kIDB4RkZ9LiR7cGFja2V0WzE3XS50b0ludCgpIGFuZCAweEZGfS4ke3BhY2tldFsxOF0udG9JbnQoKSBhbmQgMHhGRn0uJHtwYWNrZXRbMTldLnRvSW50KCkgYW5kIDB4RkZ9IgogICAgICAgICAgICAgICAgICAgICAgICB2YWwgZGVzdFBvcnQgPSAoKHBhY2tldFtpcEhlYWRlckxlbmd0aCArIDJdLnRvSW50KCkgYW5kIDB4RkYpIHNobCA4KSBvciAocGFja2V0W2lwSGVhZGVyTGVuZ3RoICsgM10udG9JbnQoKSBhbmQgMHhGRikKICAgICAgICAgICAgICAgICAgICAgICAgdmFsIHBheWxvYWRMZW5ndGggPSBsZW5ndGggLSBpcEhlYWRlckxlbmd0aCAtIDgKICAgICAgICAgICAgICAgICAgICAgICAgaWYgKHBheWxvYWRMZW5ndGggPiAwKSB7CiAgICAgICAgICAgICAgICAgICAgICAgICAgICB2YWwgcGF5bG9hZCA9IEJ5dGVBcnJheShwYXlsb2FkTGVuZ3RoKQogICAgICAgICAgICAgICAgICAgICAgICAgICAgU3lzdGVtLmFycmF5Y29weShwYWNrZXQsIGlwSGVhZGVyTGVuZ3RoICsgOCwgcGF5bG9hZCwgMCwgcGF5bG9hZExlbmd0aCkKICAgICAgICAgICAgICAgICAgICAgICAgICAgIGRlbGF5UXVldWUucHV0KERlbGF5ZWRQYWNrZXQocGF5bG9hZCwgZGVzdElwLCBkZXN0UG9ydCwgU3lzdGVtLmN1cnJlbnRUaW1lTWlsbGlzKCkgKyBkZWxheU1zKSkKICAgICAgICAgICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgfQogICAgICAgIH0gY2F0Y2ggKGU6IEV4Y2VwdGlvbikge30KICAgIH0KICAgIG92ZXJyaWRlIGZ1biBvblN0YXJ0Q29tbWFuZChpbnRlbnQ6IEludGVudD8sIGZsYWdzOiBJbnQsIHN0YXJ0SWQ6IEludCk6IEludCB7CiAgICAgICAgZGVsYXlNcyA9IGludGVudD8uZ2V0SW50RXh0cmEoImRlbGF5X21zIiwgNTAwKSA/OiA1MDAKICAgICAgICBpZiAoIWlzUnVubmluZykgc3RhcnRWcG4oKQogICAgICAgIHJldHVybiBTVEFSVF9TVElDS1kKICAgIH0KICAgIHByaXZhdGUgZnVuIHN0YXJ0VnBuKCkgewogICAgICAgIHRyeSB7CiAgICAgICAgICAgIHZhbCBidWlsZGVyID0gQnVpbGRlcigpCiAgICAgICAgICAgIGJ1aWxkZXIuYWRkQWRkcmVzcygiMTAuMC4wLjIiLCAzMik7IGJ1aWxkZXIuYWRkUm91dGUoIjAuMC4wLjAiLCAwKQogICAgICAgICAgICBidWlsZGVyLmFkZERuc1NlcnZlcigiOC44LjguOCIpOyBidWlsZGVyLnNldFNlc3Npb24oIkdSTyBEZXN5bmMgUHJvIikKICAgICAgICAgICAgYnVpbGRlci5hZERpc2FsbG93ZWRBcHBsaWNhdGlvbihwYWNrYWdlTmFtZSkKICAgICAgICAgICAgdnBuSW50ZXJmYWNlID0gYnVpbGRlci5lc3RhYmxpc2goKTsgaXNSdW5uaW5nID0gdHJ1ZTsgdnBuVGhyZWFkLnN0YXJ0KCkKICAgICAgICB9IGNhdGNoIChlOiBFeGNlcHRpb24pIHsgZS5wcmludFN0YWNrVHJhY2UoKSB9CiAgICB9CiAgICBvdmVycmlkZSBmdW4gb25EZXN0cm95KCkgeyBpc1J1bm5pbmcgPSBmYWxzZTsgdnBuSW50ZXJmYWNlPy5jbG9zZSgpOyBzdXBlci5vbkRlc3Ryb3koKSB9CiAgICBvdmVycmlkZSBmdW4gb25SZXZva2UoKSB7IHN0b3BTZWxmKCkgfQp9Cg==" | base64 -d > app/src/main/java/com/ollie/grodesync/LagService.kt
         
-        cat << 'EOF' > app/src/main/java/com/ollie/grodesync/LagService.kt
-        package com.ollie.grodesync
-        import android.content.Intent
-        import android.net.VpnService
-        import android.os.ParcelFileDescriptor
-        import java.io.FileInputStream
-        import java.net.DatagramPacket
-        import java.net.DatagramSocket
-        import java.net.InetAddress
-        import java.util.concurrent.LinkedBlockingQueue
-        
-        class LagService : VpnService() {
-            private var vpnInterface: ParcelFileDescriptor? = null
-            private var isRunning = false
-            private var delayMs = 500
-            private val delayQueue = LinkedBlockingQueue<DelayedPacket>()
-            data class DelayedPacket(val data: ByteArray, val destIp: String, val destPort: Int, val releaseTime: Long)
-            private val vpnThread = Thread {
-                try {
-                    val input = FileInputStream(vpnInterface!!.fileDescriptor)
-                    val packet = ByteArray(32767)
-                    Thread {
-                        while (isRunning) {
-                            val dp = delayQueue.take()
-                            val waitTime = dp.releaseTime - System.currentTimeMillis()
-                            if (waitTime > 0) Thread.sleep(waitTime)
-                            try {
-                                val socket = DatagramSocket()
-                                val packet = DatagramPacket(dp.data, dp.data.size, InetAddress.getByName(dp.destIp), dp.destPort)
-                                socket.send(packet); socket.close()
-                            } catch (e: Exception) {}
-                        }
-                    }.start()
-                    while (isRunning) {
-                        val length = input.read(packet)
-                        if (length > 0) {
-                            val ipHeaderLength = (packet[0].toInt() and 0x0F) * 4
-                            val protocol = packet[9].toInt()
-                            if (protocol == 17) {
-                                val destIp = "${packet[16].toInt() and 0xFF}.${packet[17].toInt() and 0xFF}.${packet[18].toInt() and 0xFF}.${packet[19].toInt() and 0xFF}"
-                                val destPort = ((packet[ipHeaderLength + 2].toInt() and 0xFF) shl 8) or (packet[ipHeaderLength + 3].toInt() and 0xFF)
-                                val payloadLength = length - ipHeaderLength - 8
-                                if (payloadLength > 0) {
-                                    val payload = ByteArray(payloadLength)
-                                    System.arraycopy(packet, ipHeaderLength + 8, payload, 0, payloadLength)
-                                    delayQueue.put(DelayedPacket(payload, destIp, destPort, System.currentTimeMillis() + delayMs))
-                                }
-                            }
-                        }
-                    }
-                } catch (e: Exception) {}
-            }
-            override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-                delayMs = intent?.getIntExtra("delay_ms", 500) ?: 500
-                if (!isRunning) startVpn()
-                return START_STICKY
-            }
-            private fun startVpn() {
-                try {
-                    val builder = Builder()
-                    builder.addAddress("10.0.0.2", 32); builder.addRoute("0.0.0.0", 0)
-                    builder.addDnsServer("8.8.8.8"); builder.setSession("GRO Desync Pro")
-                    builder.addDisallowedApplication(packageName)
-                    vpnInterface = builder.establish(); isRunning = true; vpnThread.start()
-                } catch (e: Exception) { e.printStackTrace() }
-            }
-            override fun onDestroy() { isRunning = false; vpnInterface?.close(); super.onDestroy() }
-            override fun onRevoke() { stopSelf() }
-        }
-        EOF
-        
-        gradle assembleDebug
+        gradle wrapper --gradle-version 8.1
+        ./gradlew assembleDebug
     - name: Upload APK
       uses: actions/upload-artifact@v4
       with:
